@@ -1,0 +1,162 @@
+{
+ "services": {
+  "75edfe89-68a0-486f-81f3-ab44fba7d5bd": {
+   "icon": "https://raw.githubusercontent.com/mr-karan/paraph/v0.3.4/site/assets/favicon.svg",
+   "name": "Paraph",
+   "build": {},
+   "deploy": {
+    "startCommand": null,
+    "healthcheckPath": "/api/v1/health",
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+   },
+   "source": {
+    "image": "ghcr.io/two-workspaces/paraph:SHA"
+   },
+   "variables": {
+    "PARAPH__AUTH__LOCAL_ADMIN_EMAIL": {
+     "defaultValue": "admin@example.com",
+     "description": "Email of the administrator, created on the first boot: you sign in with it. Change it to yours before deploying; a new address later creates a second account.",
+     "isOptional": false
+    },
+    "PARAPH__AUTH__LOCAL_ADMIN_PASSWORD": {
+     "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Password of the administrator (at least 12 characters). Generated; read it here to sign in. A new value changes the password.",
+     "isOptional": false
+    },
+    "PARAPH__APP__PUBLIC_URL": {
+     "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+     "description": "Address people open, used in links and to check live editing connections. Set it to your custom domain, with https://, when you add one.",
+     "isOptional": false
+    },
+    "PARAPH__DB__URL": {
+     "defaultValue": "postgres://${{Postgres.POSTGRES_USER}}:${{Postgres.POSTGRES_PASSWORD}}@${{Postgres.RAILWAY_PRIVATE_DOMAIN}}:5432/${{Postgres.POSTGRES_DB}}",
+     "description": "Postgres over the private network; leave as is.",
+     "isOptional": false
+    },
+    "PORT": {
+     "defaultValue": "8080",
+     "description": "Port Paraph listens on; the Railway domain points here. Leave it at 8080.",
+     "isOptional": false
+    },
+    "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+     "defaultValue": "30",
+     "description": "Time for Paraph to save open documents and close its connections on redeploy.",
+     "isOptional": false
+    },
+    "PARAPH__OIDC__ISSUER_URL": {
+     "defaultValue": "",
+     "description": "Optional: address of your OpenID Connect provider (Google, Keycloak, Authentik and others), so more people can have accounts.",
+     "isOptional": true
+    },
+    "PARAPH__OIDC__CLIENT_ID": {
+     "defaultValue": "",
+     "description": "Optional: client ID at that provider. Its redirect address is your Paraph address followed by /api/v1/auth/oidc/callback.",
+     "isOptional": true
+    },
+    "PARAPH__OIDC__CLIENT_SECRET": {
+     "defaultValue": "",
+     "description": "Optional: client secret at that provider.",
+     "isOptional": true
+    },
+    "PARAPH__OIDC__ALLOWED_GROUPS": {
+     "defaultValue": "",
+     "description": "Optional: groups that may sign in, separated by commas. Empty lets in everyone your provider accepts; with Google that is any Google account.",
+     "isOptional": true
+    },
+    "PARAPH__SMTP__ENABLED": {
+     "defaultValue": "",
+     "description": "Optional: true sends notifications by email through the SMTP server below. Railway allows outbound SMTP on the Pro plan and up.",
+     "isOptional": true
+    },
+    "PARAPH__SMTP__HOST": {
+     "defaultValue": "",
+     "description": "Optional: SMTP server.",
+     "isOptional": true
+    },
+    "PARAPH__SMTP__PORT": {
+     "defaultValue": "",
+     "description": "Optional: SMTP port, 587 when empty.",
+     "isOptional": true
+    },
+    "PARAPH__SMTP__USERNAME": {
+     "defaultValue": "",
+     "description": "Optional: SMTP user name.",
+     "isOptional": true
+    },
+    "PARAPH__SMTP__PASSWORD": {
+     "defaultValue": "",
+     "description": "Optional: SMTP password.",
+     "isOptional": true
+    },
+    "PARAPH__SMTP__FROM": {
+     "defaultValue": "",
+     "description": "Optional: sender address, for example paraph@example.com.",
+     "isOptional": true
+    }
+   },
+   "networking": {
+    "serviceDomains": {
+     "<hasDomain>:8080": {
+      "port": 8080
+     }
+    },
+    "tcpProxies": {}
+   },
+   "volumeMounts": {
+    "242a17e0-1310-45bb-8970-34886d6260ff": {
+     "mountPath": "/data"
+    }
+   }
+  },
+  "57e4c98c-e1c6-448f-ba17-ca602103ccc0": {
+   "icon": "https://devicons.railway.app/i/postgresql.svg",
+   "name": "Postgres",
+   "build": {},
+   "deploy": {
+    "startCommand": null,
+    "healthcheckPath": null,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+   },
+   "source": {
+    "image": "postgres:17.12-alpine"
+   },
+   "networking": {
+    "serviceDomains": {}
+   },
+   "variables": {
+    "POSTGRES_DB": {
+     "defaultValue": "paraph",
+     "description": "Database name",
+     "isOptional": false
+    },
+    "POSTGRES_USER": {
+     "defaultValue": "paraph",
+     "description": "Database user",
+     "isOptional": false
+    },
+    "POSTGRES_PASSWORD": {
+     "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Generated database password",
+     "isOptional": false
+    },
+    "PGDATA": {
+     "defaultValue": "/var/lib/postgresql/data/pgdata",
+     "description": "Data subdirectory, which keeps Postgres happy on Railway volumes",
+     "isOptional": false
+    },
+    "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+     "defaultValue": "60",
+     "description": "Time for Postgres to shut down cleanly on redeploy",
+     "isOptional": false
+    }
+   },
+   "volumeMounts": {
+    "37b345dc-8722-44d2-bb8e-ac8c0794e332": {
+     "mountPath": "/var/lib/postgresql/data"
+    }
+   }
+  }
+ }
+}

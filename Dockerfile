@@ -8,6 +8,7 @@ FROM ghcr.io/mr-karan/paraph:v0.3.4
 USER root
 COPY --chmod=0755 railway/entrypoint.sh /usr/local/bin/railway-entrypoint
 COPY --chmod=0755 railway/notice.pl /usr/local/bin/railway-notice
+COPY --chmod=0755 railway/log.pl /usr/local/bin/railway-log
 
 ENTRYPOINT ["railway-entrypoint"]
 CMD []

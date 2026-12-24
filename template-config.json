@@ -11,7 +11,7 @@
     "restartPolicyMaxRetries": 10
    },
    "source": {
-    "image": "ghcr.io/two-workspaces/paraph:SHA"
+    "image": "ghcr.io/two-workspaces/paraph:1cc5972"
    },
    "variables": {
     "PARAPH__AUTH__LOCAL_ADMIN_EMAIL": {

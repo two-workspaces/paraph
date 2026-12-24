@@ -137,10 +137,9 @@ while :; do
 	stop_page
 	rm -f "$err"
 	began=$SECONDS
-	# The filter passes the log on and keeps the reason if Paraph gives up.
 	setpriv --reuid=10001 --regid=10001 --clear-groups paraph serve > >(
 		trap '' TERM INT
-		exec env -i PATH="$PATH" ERR="$err" perl -ne 'BEGIN { $| = 1 } print; if (/paraph server failed/ && open my $f, ">", $ENV{ERR}) { print $f (/"error":"((?:[^"\\]|\\.)*)"/ ? $1 : "see the deploy logs") }'
+		exec env -i PATH="$PATH" ERR="$err" railway-log
 	) &
 	child=$!
 	wait "$child"

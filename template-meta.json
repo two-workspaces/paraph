@@ -2,6 +2,7 @@
   "name": "Paraph",
   "short_name": "Paraph",
   "description": "Markdown docs you edit together: suggestions, comments, approvals, MCP",
-  "category": "CMS",
-  "image": "https://raw.githubusercontent.com/mr-karan/paraph/v0.3.4/site/assets/favicon.svg"
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/mr-karan/paraph/v0.3.4/site/assets/favicon.svg",
+  "id": "d70f6c2a-4770-419f-a825-cec0a2bd1f64"
 }

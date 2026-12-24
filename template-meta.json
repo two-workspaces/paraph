@@ -4,5 +4,6 @@
   "description": "Markdown docs you edit together: suggestions, comments, approvals, MCP",
   "category": "Other",
   "image": "https://raw.githubusercontent.com/mr-karan/paraph/v0.3.4/site/assets/favicon.svg",
-  "id": "d70f6c2a-4770-419f-a825-cec0a2bd1f64"
+  "id": "d70f6c2a-4770-419f-a825-cec0a2bd1f64",
+  "held": "Paraph 0.3.4 garbles text when two people edit one paragraph; no released fix (2026-12-24)"
 }

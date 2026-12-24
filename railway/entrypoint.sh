@@ -117,6 +117,9 @@ reachable() {
 # the edge's address, and one stranger's guesses would lock everyone out.
 export PARAPH__SERVER__TRUSTED_PROXIES=${PARAPH__SERVER__TRUSTED_PROXIES:-0.0.0.0/0,::/0}
 export PARAPH__SERVER__LISTEN=0.0.0.0:$PORT
+# Loro, the library under the editor, logs its block sizes on every save of a long document, enough
+# lines for Railway to drop real messages.
+export RUST_LOG=${RUST_LOG:-info,loro_internal=warn}
 # The limit that keeps glibc from holding on to memory for every CPU of the host.
 export MALLOC_ARENA_MAX=${MALLOC_ARENA_MAX:-2} HOME=/tmp
 
@@ -142,7 +145,7 @@ while :; do
 	setpriv --reuid=10001 --regid=10001 --clear-groups paraph serve > >(
 		trap '' TERM INT
 		exec env -i PATH="$PATH" ERR="$err" railway-log
-	) 2>&1 &
+	) &
 	child=$!
 	wait "$child"
 	code=$?

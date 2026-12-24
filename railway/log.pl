@@ -5,7 +5,7 @@
 use strict;
 use warnings;
 $| = 1;
-# Loro, the library under the editor, prints its block sizes on every save of a long document:
+# Loro, the library under the editor, prints its block sizes to stderr on every save of a long document:
 # hundreds of lines a second, enough for Railway to drop real messages.
 my $noise = qr/^(?:Diagnosing EncodedBlock:|  (?:header|change_meta|cids:|keys:|positions:|ops:|delete_id_starts:|values:) ?\d+ bytes)\s*$/;
 my $string = qr/"(?:[^"\\]|\\.)*"/;

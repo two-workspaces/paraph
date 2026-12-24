@@ -142,7 +142,7 @@ while :; do
 	setpriv --reuid=10001 --regid=10001 --clear-groups paraph serve > >(
 		trap '' TERM INT
 		exec env -i PATH="$PATH" ERR="$err" railway-log
-	) &
+	) 2>&1 &
 	child=$!
 	wait "$child"
 	code=$?

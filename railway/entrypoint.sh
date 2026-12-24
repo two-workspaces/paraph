@@ -111,9 +111,11 @@ reachable() {
 	[ -z "$host" ] || timeout 5 bash -c 'exec 3<>"/dev/tcp/$1/$2"' _ "$host" "$port" 2>/dev/null
 }
 
-# Railway's proxy connects from 100.64.0.0/10. Without this the sign-in limit (per address)
-# would count every visitor as one.
-export PARAPH__SERVER__TRUSTED_PROXIES=${PARAPH__SERVER__TRUSTED_PROXIES:-100.64.0.0/10}
+# Paraph limits sign-in attempts per address. Railway's edge sets X-Real-IP to the visitor's and
+# replaces any value the visitor sent, but X-Forwarded-For ends with the edge's own changing public
+# address. Paraph reads X-Real-IP once it trusts every hop; otherwise all visitors would share
+# the edge's address, and one stranger's guesses would lock everyone out.
+export PARAPH__SERVER__TRUSTED_PROXIES=${PARAPH__SERVER__TRUSTED_PROXIES:-0.0.0.0/0,::/0}
 export PARAPH__SERVER__LISTEN=0.0.0.0:$PORT
 # The limit that keeps glibc from holding on to memory for every CPU of the host.
 export MALLOC_ARENA_MAX=${MALLOC_ARENA_MAX:-2} HOME=/tmp
